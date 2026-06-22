@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gurrampally Abhilash — Backend Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0D1B2A;
+    --teal:   #00C9A7;
+    --off-white: #F0EDE6;
+    --slate:  #1A2B3C;
+    --card:   #142233;
+    --amber:  #E8A838;
+    --muted:  #7A96B0;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--off-white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(13, 27, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,201,167,.12);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: .9rem;
+    color: var(--teal);
+    letter-spacing: .04em;
+  }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-display);
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,201,167,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,201,167,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-glow {
+    position: absolute; top: -200px; right: -200px; z-index: 0;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,201,167,.12) 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    color: var(--teal);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block; width: 32px; height: 1px;
+    background: var(--teal);
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+    margin-bottom: 1rem;
+  }
+  h1 span { color: var(--teal); }
+  .terminal-line {
+    font-family: var(--font-mono);
+    font-size: clamp(.95rem, 2vw, 1.15rem);
+    color: var(--muted);
+    margin-bottom: 2.8rem;
+    min-height: 1.6em;
+  }
+  .cursor {
+    display: inline-block;
+    width: .55em; height: 1.1em;
+    background: var(--teal);
+    vertical-align: text-bottom;
+    animation: blink .8s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    padding: .8rem 1.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--navy);
+    border: 2px solid var(--teal);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--teal);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--off-white);
+    border: 2px solid rgba(240,237,230,.25);
+  }
+  .btn-secondary:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--teal);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: .8rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 60px;
+    height: 1px; background: var(--teal);
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -.015em;
+    margin-bottom: 3rem;
+    color: var(--off-white);
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--slate); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+  .about-text p strong { color: var(--off-white); font-weight: 500; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid rgba(0,201,167,.15);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--teal);
+    display: block;
+    line-height: 1;
+    margin-bottom: .4rem;
+  }
+  .stat-label {
+    font-size: .78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  /* ── STACK ── */
+  #stack { }
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+  .stack-card {
+    background: var(--card);
+    border: 1px solid rgba(0,201,167,.1);
+    border-radius: 8px;
+    padding: 1.8rem;
+    transition: border-color .2s, transform .2s;
+  }
+  .stack-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+  }
+  .stack-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+  .stack-card h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: .6rem;
+    color: var(--off-white);
+  }
+  .stack-card p {
+    font-size: .85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    padding: .25rem .6rem;
+    border-radius: 3px;
+    background: rgba(0,201,167,.1);
+    color: var(--teal);
+    border: 1px solid rgba(0,201,167,.2);
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--slate); }
+  .project-list { display: flex; flex-direction: column; gap: 1.8rem; }
+  .project-card {
+    background: var(--card);
+    border: 1px solid rgba(0,201,167,.1);
+    border-radius: 8px;
+    padding: 2rem 2.4rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: start;
+    transition: border-color .2s;
+  }
+  .project-card:hover { border-color: var(--teal); }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--amber);
+    margin-bottom: .6rem;
+    letter-spacing: .1em;
+  }
+  .project-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: .6rem;
+    color: var(--off-white);
+  }
+  .project-card p {
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .project-arrow {
+    font-size: 1.5rem;
+    color: var(--teal);
+    opacity: .4;
+    transition: opacity .2s;
+    align-self: center;
+  }
+  .project-card:hover .project-arrow { opacity: 1; }
+
+  /* ── EXPERIENCE ── */
+  #experience { }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(0,201,167,.08);
+  }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    color: var(--teal);
+    padding-top: .25rem;
+    line-height: 1.5;
+  }
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: .2rem;
+  }
+  .exp-company {
+    font-size: .9rem;
+    color: var(--amber);
+    margin-bottom: .8rem;
+    font-weight: 500;
+  }
+  .exp-desc {
+    font-size: .9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--slate);
+    text-align: center;
+  }
+  #contact h2 { margin-bottom: 1rem; }
+  #contact .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 2.4rem;
+    line-height: 1.7;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+  .contact-link {
+    font-family: var(--font-display);
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--off-white);
+    text-decoration: none;
+    padding: .8rem 1.6rem;
+    border: 1px solid rgba(240,237,230,.2);
+    border-radius: 4px;
+    display: flex; align-items: center; gap: .5rem;
+    transition: all .2s;
+  }
+  .contact-link:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem 5vw;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(0,201,167,.08);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 700px) {
+    .about-inner { grid-template-columns: 1fr; gap: 2.4rem; }
+    .exp-item { grid-template-columns: 1fr; gap: .6rem; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-arrow { display: none; }
+    .nav-links { gap: 1.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">GA_</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Backend Engineer · Hyderabad, India</div>
+    <h1>Gurrampally<br/><span>Abhilash</span></h1>
+    <div class="terminal-line" id="terminal">&nbsp;<span class="cursor"></span></div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="mailto:abhilashgoud885@gmail.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 · About</div>
+  <h2>Building the invisible backbone</h2>
+  <div class="about-inner">
+    <div class="about-text">
+      <p>I'm a <strong>Backend Developer</strong> with 1+ year of hands-on experience crafting scalable, high-performance server-side applications in <strong>Python and FastAPI</strong>.</p>
+      <p>I specialize in designing clean <strong>RESTful APIs</strong>, optimizing <strong>PostgreSQL</strong> databases, and architecting systems that handle real enterprise complexity — from multi-tenant SaaS platforms to HR and hospitality management systems.</p>
+      <p>I thrive on solving hard problems: the kind that don't have obvious answers until you've traced the query plan twice and questioned every assumption.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-number">1+</span>
+        <span class="stat-label">Year of Experience</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">3+</span>
+        <span class="stat-label">Enterprise Projects</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">5+</span>
+        <span class="stat-label">Languages Known</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">APIs Designed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section id="stack">
+  <div class="section-label">02 · Stack</div>
+  <h2>Tools I build with</h2>
+  <div class="stack-grid">
+    <div class="stack-card">
+      <div class="stack-icon">🐍</div>
+      <h3>Python & FastAPI</h3>
+      <p>My primary language. I use FastAPI for high-performance async APIs, dependency injection, and auto-generated OpenAPI docs.</p>
+      <div class="tag-row">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">Pydantic</span>
+        <span class="tag">Asyncio</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">🗄️</div>
+      <h3>PostgreSQL</h3>
+      <p>Relational database of choice. Schema design, query optimization, indexing strategies, and complex joins for enterprise-grade data.</p>
+      <div class="tag-row">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">SQLAlchemy</span>
+        <span class="tag">Migrations</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">🏗️</div>
+      <h3>Architecture</h3>
+      <p>Microservices design, RESTful principles, SaaS multi-tenancy, and scalable backend architectures for real-world applications.</p>
+      <div class="tag-row">
+        <span class="tag">Microservices</span>
+        <span class="tag">REST</span>
+        <span class="tag">SaaS</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">⚙️</div>
+      <h3>Other Languages</h3>
+      <p>Strong computer science fundamentals with additional knowledge in systems and application programming languages.</p>
+      <div class="tag-row">
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">🔐</div>
+      <h3>Security & Auth</h3>
+      <p>Implementing secure authentication flows, token management, role-based access control, and API security best practices.</p>
+      <div class="tag-row">
+        <span class="tag">JWT</span>
+        <span class="tag">OAuth2</span>
+        <span class="tag">RBAC</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">📊</div>
+      <h3>Data Science</h3>
+      <p>Background in data science fundamentals, enabling data-aware backend decisions and analytical feature development.</p>
+      <div class="tag-row">
+        <span class="tag">Data Science</span>
+        <span class="tag">Analytics</span>
+        <span class="tag">Pipelines</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 · Projects</div>
+  <h2>Real systems, real complexity</h2>
+  <div class="project-list">
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">P-001</div>
+        <h3>Universal Practice Management Platform</h3>
+        <p>A multi-tenant SaaS platform serving professional practice firms. Contributed to backend architecture design, API development, and database optimization to handle complex multi-tenant data isolation and high-concurrency workloads.</p>
+        <div class="tag-row">
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">SaaS</span>
+          <span class="tag">Multi-tenancy</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">P-002</div>
+        <h3>HRMS — Human Resource Management System</h3>
+        <p>Enterprise-grade HR platform handling employee lifecycle management, payroll pipelines, leave tracking, and reporting. Built RESTful APIs and optimized database schemas for fast query performance across large employee datasets.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">REST APIs</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <div class="project-card">
+      <div>
+        <div class="project-num">P-003</div>
+        <h3>Hostel Management System</h3>
+        <p>Full-featured hostel management backend handling room allocation, fee collection, occupancy tracking, and student records. Designed database models and APIs for efficient real-time room availability queries.</p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Database Design</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">04 · Experience</div>
+  <h2>Where I've worked</h2>
+
+  <div class="exp-item">
+    <div class="exp-date">Jun 2025 — Present<br/>Hyderabad</div>
+    <div>
+      <div class="exp-role">Associate Software Engineer</div>
+      <div class="exp-company">Levitica Technologies Pvt. Ltd</div>
+      <div class="exp-desc">Working on backend systems for enterprise clients, contributing to scalable API development, database architecture, and system optimization. Involved in the full lifecycle of multiple SaaS and enterprise products.</div>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">2017 — 2021<br/>Hyderabad</div>
+    <div>
+      <div class="exp-role">Bachelor of Technology — CSE</div>
+      <div class="exp-company">Sphoorthy Engineering College</div>
+      <div class="exp-desc">Computer Science and Engineering. Built a strong foundation in data structures, algorithms, database systems, and software engineering principles.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="justify-content:center;">05 · Contact</div>
+  <h2>Let's build something</h2>
+  <p class="subtitle">Open to new opportunities, interesting backend challenges, and conversations about scalable systems.</p>
+  <div class="contact-links">
+    <a href="mailto:abhilashgoud885@gmail.com" class="contact-link">
+      <span>✉</span> abhilashgoud885@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/gurrampallyabhilash" target="_blank" class="contact-link">
+      <span>↗</span> LinkedIn
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Gurrampally Abhilash · Built with intention</span>
+</footer>
+
+<script>
+  // Terminal typewriter
+  const phrases = [
+    "Building APIs that don't break at 3am.",
+    "FastAPI · PostgreSQL · Scalability.",
+    "Backend engineer based in Hyderabad.",
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('terminal');
+
+  function type() {
+    const phrase = phrases[pi];
+    const displayed = deleting ? phrase.slice(0, ci--) : phrase.slice(0, ci++);
+    el.innerHTML = displayed + '<span class="cursor"></span>';
+
+    if (!deleting && ci > phrase.length) {
+      deleting = true;
+      setTimeout(type, 1800);
+    } else if (deleting && ci < 0) {
+      deleting = false;
+      ci = 0;
+      pi = (pi + 1) % phrases.length;
+      setTimeout(type, 400);
+    } else {
+      setTimeout(type, deleting ? 35 : 65);
+    }
+  }
+  type();
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stack-card, .project-card, .exp-item, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
